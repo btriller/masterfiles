@@ -46,10 +46,12 @@ fatal() {
 }
 
 parse_line() {
-    echo "$1" | awk -F= '{
-        i=index($0,"=");
-        print "KEYWORD=\"" $1 "\"" "; VALUE=\"" substr($0, i+1) "\"";
-    }' 2>/dev/null
+    local keyword value
+    IFS='=' read keyword value <<EOL
+$1
+EOL
+
+    printf 'KEYWORD="%s" VALUE="%s"\n' "$keyword" "$value"
 }
 
 read_options() {
